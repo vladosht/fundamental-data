@@ -10,6 +10,8 @@ Usually the multitude of alternative, non-government sources of such information
 
 The purpose of the companyfacts_extractor.py program in this repository is to automate this process as much as possible. It takes the as-downloaded zip file and outputs a CSV file that is much easier to understand and use.
 
+The script `simd_extractor.py` is experimental. It has the same purpose, but aims to run an order of magnitude faster, and produces more data.
+
 DISCLAIMER: Please pay attention to the license of this repository, which is the GNU General Public License version 3. It says literally that "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY".
 
 That said, if you spot a bug or want to contribute, feel free to reach out or send pull requests. All forms of collaboration are welcome.
@@ -49,7 +51,7 @@ All source files rely on self-documentation, so just look at them. The AGENTS.md
 ## Performance notes
 
 *companyfacts_extractor.py* was developed and tested in a Google Cloud Platform Virtual Machine of type n4d-standard-2  
-It is a 2vCPU, 8GiB RAM amd64 instance, running Debian GNU/Linux 13 (trixie).  
+It is a 2vCPU, 8GiB RAM amd64 instance, running Debian GNU/Linux 13 (trixie) with python 3.14  
 The sysbench (v1.0.20) score of the instance, obtained with `sysbench --threads=$(nproc) cpu run`, is 5375.75  
 In this instance, the program runs to completion within 10 min. This amounts to a cost of about \$0.02 per full dataset run.  
 The Cloud Run Job, as created by the `deploy.sh` with 8 vCPUs and 16 GiB of RAM runs for about 7 minutes.  
